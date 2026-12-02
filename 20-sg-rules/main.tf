@@ -355,8 +355,8 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_alb_public_https" {
 resource "aws_vpc_security_group_ingress_rule" "bastion_mylap" {
   security_group_id = local.bastion_sg_id # destination, where you are creating the rule
 
-  #cidr_ipv4   = "${chomp(data.http.my_ipv4.response_body)}/32"  # source, where is traffic coming from
-  referenced_security_group_id = local.vpn_sg_id 
+  cidr_ipv4   = "${chomp(data.http.my_ipv4.response_body)}/32"  # source, where is traffic coming from
+  #referenced_security_group_id = local.vpn_sg_id 
   from_port   = 22
   ip_protocol = "tcp"
   to_port     = 22
